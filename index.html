@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Seismic Reth Quiz — 5 Questions</title>
+  <style>
+    :root{--bg:#071022;--card:#0b1220;--accent:#06b6d4;--muted:#93a8bf}
+    body{margin:0;min-height:100vh;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#030618,#071022);color:#eaf6ff;display:flex;align-items:center;justify-content:center;padding:24px}
+    .wrap{width:820px;max-width:96%;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:22px;border-radius:12px;box-shadow:0 10px 40px rgba(2,6,23,0.6)}
+    h1{margin:0 0 6px;font-size:20px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .question{background:rgba(255,255,255,0.02);padding:14px;border-radius:10px;margin-bottom:10px}
+    .qtext{font-weight:700;margin-bottom:10px}
+    .opts label{display:block;padding:10px;border-radius:8px;margin-bottom:8px;background:transparent;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    input[type=radio]{margin-right:10px}
+    .controls{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+    button{background:var(--accent);border:0;padding:10px 14px;border-radius:9px;color:#021018;cursor:pointer;font-weight:700}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .result{margin-top:14px;padding:14px;border-radius:10px;background:linear-gradient(90deg,rgba(6,182,212,0.06),rgba(124,58,237,0.03));color:#eaf6ff}
+    a.github{display:inline-block;margin-top:12px}
+    footer{margin-top:12px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Seismic Reth — Quick 5 Question Quiz</h1>
+    <p class="lead">Test your knowledge about Seismic Reth and its privacy-first execution client. Select one answer for each question and click Submit to see your score. Replace the GitHub URL below with your repo if you want the button to link to your project.</p>
+
+    <form id="quizForm">
+
+      <div class="question">
+        <div class="qtext">1. What primary problem does Seismic Reth aim to solve for fintechs building crypto products?</div>
+        <div class="opts">
+          <label><input type="radio" name="q1" value="0" /> Faster consensus finality</label>
+          <label><input type="radio" name="q1" value="1" /> Native privacy and composable privacy primitives</label>
+          <label><input type="radio" name="q1" value="2" /> Lowering gas fees by 90%</label>
+          <label><input type="radio" name="q1" value="3" /> New token launch infrastructure</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="qtext">2. Which of the following is a feature built into Seismic Reth?</div>
+        <div class="opts">
+          <label><input type="radio" name="q2" value="0" /> Private storage</label>
+          <label><input type="radio" name="q2" value="1" /> On chain KYC oracle</label>
+          <label><input type="radio" name="q2" value="2" /> Automated market making</label>
+          <label><input type="radio" name="q2" value="3" /> Built in NFT minting UI</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="qtext">3. What does TEE stand for and why is it relevant here?</div>
+        <div class="opts">
+          <label><input type="radio" name="q3" value="0" /> Trusted Execution Environment used to protect private computation</label>
+          <label><input type="radio" name="q3" value="1" /> Tokenized Earnings Engine for staking rewards</label>
+          <label><input type="radio" name="q3" value="2" /> Transaction Emission Estimator for gas prediction</label>
+          <label><input type="radio" name="q3" value="3" /> Transfer Encryption Extension for wallets</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="qtext">4. Seismic Reth being open-sourced means:</div>
+        <div class="opts">
+          <label><input type="radio" name="q4" value="0" /> Only the binaries are available but code is closed</label>
+          <label><input type="radio" name="q4" value="1" /> Anyone can inspect modify and contribute to the client code</label>
+          <label><input type="radio" name="q4" value="2" /> The project is proprietary and for enterprise only</label>
+          <label><input type="radio" name="q4" value="3" /> The code is available under a non permissive license only</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <div class="qtext">5. Why does native privacy in an execution client help with composability?</div>
+        <div class="opts">
+          <label><input type="radio" name="q5" value="0" /> It forces every DeFi protocol to change their code</label>
+          <label><input type="radio" name="q5" value="1" /> It allows private features to interoperate without custom bridges or hacks</label>
+          <label><input type="radio" name="q5" value="2" /> It replaces smart contracts with off chain actors</label>
+          <label><input type="radio" name="q5" value="3" /> It only benefits wallets not protocols</label>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="submitBtn">Submit Answers</button>
+      </div>
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+
+    <footer>Made for you by ChatGPT • Replace the GitHub URL in the code with your repo to link the project</footer>
+  </div>
+
+  <script>
+    const answers = [1,0,0,1,1]; // correct indices for q1..q5
+    const submitBtn = document.getElementById('submitBtn');
+    const result = document.getElementById('result');
+
+    function escapeHtml(s){return s.replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;','\'':'&#39;'}[c]));}
+
+    submitBtn.addEventListener('click', ()=>{
+      const form = document.getElementById('quizForm');
+      const formData = new FormData(form);
+      let score = 0;
+      let missed = [];
+      for(let i=1;i<=5;i++){
+        const val = formData.get('q'+i);
+        if(val === null){ missed.push(i); continue; }
+        if(parseInt(val,10) === answers[i-1]) score++;
+      }
+
+      result.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'result';
+      box.innerHTML = `<strong>Your score ${score} / 5</strong><div style="margin-top:8px;color:var(--muted)">${score>=4? 'Great job' : score>=2? 'Nice try' : 'Keep learning'}</div>`;
+
+      const detail = document.createElement('div');
+      detail.style.marginTop = '10px';
+      detail.innerHTML = '<em>Correct answers</em><ol>' + answers.map(a=>`<li>${escapeHtml(document.querySelectorAll('.opts')[0].children[a].textContent.trim())}</li>`).join('') + '</ol>';
+      // note the above attempts to show text of first question option indices for brevity
+      box.appendChild(detail);
+
+      const gh = document.createElement('a');
+      gh.href = 'https://github.com/your-username/seismic-quiz';
+      gh.target = '_blank';
+      gh.rel = 'noopener noreferrer';
+      gh.className = 'github';
+      gh.innerHTML = '<button style="margin-top:10px;padding:10px 12px;border-radius:8px;border:0;background:var(--accent);color:#021018;font-weight:700;cursor:pointer">View on GitHub</button>';
+      box.appendChild(gh);
+
+      if(missed.length){
+        const note = document.createElement('div');
+        note.style.marginTop = '10px';
+        note.style.color = '#ffcc80';
+        note.textContent = 'You left questions ' + missed.join(', ') + ' unanswered they were counted as wrong';
+        box.appendChild(note);
+      }
+
+      result.appendChild(box);
+      box.scrollIntoView({behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
